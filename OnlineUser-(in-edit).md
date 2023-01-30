@@ -12,6 +12,8 @@
 
 `McVersion getVersion();` Returns the current version of the client of a user. 
 
+
+
 # Sound & Ambient
 
 ## Sound
@@ -28,19 +30,21 @@ Example:
 ## Ambient
 
 The current ambient a user is hearing can be obtained by using `AmbientSound getAmbient();` .
+
+
 # Messages
 
 
 Messages can be send to an user with or without a prefix. Every message is send via the `void sendMessage()`. Every parameter is not nullable (`@NonNull`)
 A 'Notice' provides additional information for the user when he clicks on the text.
-## Standard message with prefix
+### Standard message with prefix
 Every message without a chatmenu starts with the 'MessageType' object. After declaring the messagetype a String is needed with the 
 
 
 
 
 
-## Standard message without prefix
+### Standard message without prefix
 Every message without a prefix starts with a string that contains the contents of the message. After the string a Notice 
 can be added using a 'Notice' object.
 These are the two viable executions of a message without prefix:

@@ -43,7 +43,8 @@ The current ambient a user is hearing can be obtained by using `AmbientSound get
 Messages can be send to an user with or without a prefix. Every message is send via the `void sendMessage()`. Every parameter is not nullable (`@NonNull`)
 A 'Notice' provides additional information for the user when he clicks on the text.
 ### Standard message with prefix
-Every message without a chatmenu starts with the 'MessageType' object. After declaring the messagetype a String is needed with the 
+Every message without a chatmenu starts with the 'MessageType' object. After declaring the messagetype a string is needed which contains the message.
+A 
 
 
 

@@ -14,6 +14,8 @@
 
 
 
+
+
 # Sound & Ambient
 
 ## Sound
@@ -30,6 +32,9 @@ Example:
 ## Ambient
 
 The current ambient a user is hearing can be obtained by using `AmbientSound getAmbient();` .
+
+
+
 
 
 # Messages

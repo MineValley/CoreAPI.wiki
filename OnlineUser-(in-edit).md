@@ -42,15 +42,24 @@ The current ambient a user is hearing can be obtained by using `AmbientSound get
 
 Messages can be send to an user with or without a prefix. Every message is send via the `void sendMessage()`. Every parameter is not nullable (`@NonNull`)
 A 'Notice' provides additional information for the user when he clicks on the text.
-### Standard message with prefix
+## Standard message with prefix
 Every message without a chatmenu starts with the 'MessageType' object. After declaring the messagetype a string is needed which contains the message.
-A 
+A notice can be added.
+
+## Sending a message using the BaseComponent API
+
+When creating a message with the BaseComponent API an object 'BaseComponent[]' is needed. For more information about creating a message using BaseComponent please click [here](https://www.spigotmc.org/wiki/the-chat-component-api/) or [here](https://ci.md-5.net/job/BungeeCord/ws/chat/target/apidocs/deprecated-list.html) (The second website isn't working correctly)
+A notice can be added here once again.
+A messagetype is **NOT** required but can be used.
+Example:
+
+`void sendMessage(@NonNull MessageType messageType, @NonNull BaseComponent[] baseComponent);`
+
+`void sendMessage(@NonNull BaseComponent[] baseComponent, @NonNull Notice notice);`
 
 
 
-
-
-### Standard message without prefix
+## Standard message without prefix
 Every message without a prefix starts with a string that contains the contents of the message. After the string a Notice 
 can be added using a 'Notice' object.
 These are the two viable executions of a message without prefix:
@@ -58,5 +67,13 @@ These are the two viable executions of a message without prefix:
 `void sendMessage(@NonNull String message);`
 
 `void sendMessage(@NonNull String message, Notice notice);`
+
+## Message with clickable options
+
+If you want to create a message with the ability to let the player choose an option you need to use 'ChatMenu'.
+The chatmenu option is used before a notice and after the ComponentBuilder or String.
+When creating a chatmenu options can be added using `void addOption(Option option);`
+An 'Option' contains a String and a 'ClickableMessage' for more information please refer to the Option documentation.
+
 
 

@@ -1,11 +1,13 @@
 # Receive player-object of user in reference
 
 `Player getPlayer();`   
-**NOTE FOR FINAL EDIT: What is the difference**
+is used to recive the information of the player provided by the MineValley server.
 
 `User getUser();`
+is used to recive the user data from Minecraft.
 
-`void closeInventory();`     **NOTE FOIT: Is this needed/ why is it here?**
+`void closeInventory();`
+is used to prevent a bug when a player joins.
 
 ## Client information
 `boolean isUsingLabyMod();` Returns a boolean value if the selected user is using LabyMod. The boolean won't be set immediateley. A delay is needed. 
@@ -21,7 +23,7 @@
 ## Sound
 
 A Sound can be played for a player by using `void playSound()` The first parameter is always the sound. This can either be a string with the correct sound name or an Sound object.
-Aditionally a location can be defined where the sound is played by using a Location object. When a Location is defined a boolean value is needed to define if the sound is spatial.
+Aditionally a location can be defined where the sound is played by using a 'Location' object. When a Location is defined a boolean value is needed to define if the sound is spatial.
 
 Example:
 
@@ -33,40 +35,36 @@ Example:
 
 The current ambient a user is hearing can be obtained by using `AmbientSound getAmbient();` .
 
-
+# Credits
+The credits of the developers can be sent using `void sendCredits();`
 
 
 
 # Messages
+The sendMessage method is used to send messages to a user. The API has several overloaded methods that allow the user to send messages with different options, such as a prefix, a notice, or a chat menu.
 
+## Actionbar message
 
-Messages can be send to an user with or without a prefix. Every message is send via the `void sendMessage()`. Every parameter is not nullable (`@NonNull`)
-A 'Notice' provides additional information for the user when he clicks on the text.
-## Standard message with prefix
-Every message without a chatmenu starts with the 'MessageType' object. After declaring the messagetype a string is needed which contains the message.
-A notice can be added.
+A message in the actionbar can be sent using `void sendActionBar(@NonNull String message)`
 
-## Sending a message using the BaseComponent API
+## Message without BaseComponent[]
+The first method, `void sendMessage(@NonNull String message)`, sends a message to the user without any prefix or color, using the default `player.sendMessage()` method.
 
-When creating a message with the BaseComponent API an object 'BaseComponent[]' is needed. For more information about creating a message using BaseComponent please click [here](https://www.spigotmc.org/wiki/the-chat-component-api/) or [here](https://ci.md-5.net/job/BungeeCord/ws/chat/target/apidocs/deprecated-list.html) (The second website isn't working correctly)
-A notice can be added here once again.
-A messagetype is **NOT** required but can be used.
-Example:
+The second method, `void sendMessage(@NonNull String message, @NonNull Notice notice)`, sends a message to the user with a notice that the user can click to get more information about the message.
 
-`void sendMessage(@NonNull MessageType messageType, @NonNull BaseComponent[] baseComponent);`
+The third method, `void sendMessage(@NonNull MessageType messageType, @NonNull String message)`, sends a message to the user with a specific prefix, defined by the messageType parameter.
 
-`void sendMessage(@NonNull BaseComponent[] baseComponent, @NonNull Notice notice);`
+The fourth method, `void sendMessage(@NonNull MessageType messageType, @NonNull String message, @NonNull Notice notice)`, sends a message to the user with a specific prefix and a notice that the user can click to get more information about the message.
 
+## Message with BaseComponent[]
+The first method, `void sendMessage(@NonNull MessageType messageType, @NonNull BaseComponent[] baseComponent)`, sends a message to the user with a specific prefix, using ComponentBuilders.
 
+The second method, `void sendMessage(@NonNull MessageType messageType, @NonNull BaseComponent[] baseComponent, @NonNull Notice notice)`, sends a message to the user with a specific prefix, using ComponentBuilders, and with a notice that the user can click to get more information about the message.
 
-## Standard message without prefix
-Every message without a prefix starts with a string that contains the contents of the message. After the string a Notice 
-can be added using a 'Notice' object.
-These are the two viable executions of a message without prefix:
+The third method, `void sendMessage(@NonNull BaseComponent[] baseComponent)`, sends a message to the user, using ComponentBuilders, allowing the use of hover and click-events.
 
-`void sendMessage(@NonNull String message);`
+The fourth method, `void sendMessage(@NonNull BaseComponent[] baseComponent, @NonNull Notice notice)`, sends a message to the user, using ComponentBuilders, allowing the use of hover and click-events, with a notice that the user can click to get more information about the message.
 
-`void sendMessage(@NonNull String message, Notice notice);`
 
 ## Message with clickable options
 
@@ -75,5 +73,23 @@ The chatmenu option is used before a notice and after the ComponentBuilder or St
 When creating a chatmenu options can be added using `void addOption(Option option);`
 An 'Option' contains a String and a 'ClickableMessage' for more information please refer to the Option documentation.
 
+## Error message
+
+`void sendError()` sends the "Unbekannter Befehl!" message to the player.
+
+# Chat-interface
+## Input
+
+If you want the user to perform an input the `void input(@NonNull String message, @NonNull Consumer<String> callback)` method is needed. 
+The message contains the question or request sent to the user. The callback is the String that will be returned with the input of the user. 
+
+## Interface control
+
+To check if the user is in a Interface the `boolean isInChatInterface()` method is used. The return value is a boolean datatype.
+
+If you want to stop the input you have to use `void leaveInterface();`  
+
+
+# Bank
 
 

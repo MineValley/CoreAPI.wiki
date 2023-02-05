@@ -57,6 +57,8 @@ The third method, `void sendMessage(@NonNull MessageType messageType, @NonNull S
 The fourth method, `void sendMessage(@NonNull MessageType messageType, @NonNull String message, @NonNull Notice notice)`, sends a message to the user with a specific prefix and a notice that the user can click to get more information about the message.
 
 ## Message with BaseComponent[]
+For more information about creating a message using BaseComponen please click [here](https://www.spigotmc.org/wiki/the-chat-component-api/).
+
 The first method, `void sendMessage(@NonNull MessageType messageType, @NonNull BaseComponent[] baseComponent)`, sends a message to the user with a specific prefix, using ComponentBuilders.
 
 The second method, `void sendMessage(@NonNull MessageType messageType, @NonNull BaseComponent[] baseComponent, @NonNull Notice notice)`, sends a message to the user with a specific prefix, using ComponentBuilders, and with a notice that the user can click to get more information about the message.

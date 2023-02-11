@@ -94,4 +94,19 @@ If you want to stop the input you have to use `void leaveInterface();`
 
 # Bank
 
+If there is a need to receive a user input for choosing a bank account `void askForBankAccount(Consumer<BankAccount> callback)` is needed to be used.
+When the user doesn't choose a bank menu the callback isn't called. 
+Should the user only have one bank account he is permissioned to take money from the callback is called with the account.
+
+
+# Fraction
+
+In order to receive the fraction a user is in `FractionService getFractionService();` is used.
+If the user is not in a fraction NONE will be returned.
+
+## leaving a fraction
+
+
+If a player 
+
 

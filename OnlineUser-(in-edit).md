@@ -95,18 +95,42 @@ If you want to stop the input you have to use `void leaveInterface();`
 # Bank
 
 If there is a need to receive a user input for choosing a bank account `void askForBankAccount(Consumer<BankAccount> callback)` is needed to be used.
-When the user doesn't choose a bank menu the callback isn't called. 
+When the player doesn't choose a bank menu the callback isn't called. 
 Should the user only have one bank account he is permissioned to take money from the callback is called with the account.
 
 
-# Fraction
-
+# Fraction-service
+## Fraction a player is in
 In order to receive the fraction a user is in `FractionService getFractionService();` is used.
-If the user is not in a fraction NONE will be returned.
+If the player is not in a fraction NONE will be returned. The player needs to be in Fraction-service or NONE will be returned.
 
-## leaving a fraction
+## Joining the fraction-service
+In order to go into fraction-service 'void enterFractionService(FractionService service);' is used. The service parameter is the fraction a player is supposed to join. 
+List of possible fractions:
+**_ENTER LIST HERE_**
 
 
-If a player 
+## leaving the fraction-service
+
+When a player should leave the fraction-service the void `leaveFractionService();` method is used.
+
+# Team-ranks
+
+## Check for team-member in service
+
+To verify if a player is a team member who is in team-service `boolean isTeamler();` is used. `boolean isTeamPlus();` is to receive if the player has the team-member-plus rank.  The boolean is true if the player is in team-service / teamPlus-service.
+## Check for the rank
+
+The team-rank of a team member (team-service ignored) can be received by using `TeamRank getTeamRank();`.
+
+When a team-member got a custom Rank `String getCustomTeamRankName();` can be used to receive the name of the custom rank. If the player doesn't have a special rank the normal rank is returned.
+
+In order to check if the player is in a list of team-ranks `boolean hasTeamRank(@NonNull TeamRank... ranks);` is used. 
+
+## General-key
+
+
+
+
 
 

@@ -125,9 +125,14 @@ The team-rank of a team member (team-service ignored) can be received by using `
 
 When a team-member got a custom Rank `String getCustomTeamRankName();` can be used to receive the name of the custom rank. If the player doesn't have a special rank the normal rank is returned.
 
-In order to check if the player is in a list of team-ranks `boolean hasTeamRank(@NonNull TeamRank... ranks);` is used. 
+In order to check if the player is in a list of team-ranks `boolean hasTeamRank(@NonNull TeamRank... ranks);` is used.
+
 
 ## General-key
+
+A general-key is used for the vehicle system. It grants access to every vehicle.
+In order to check if the user has the permission to use a general-key `boolean isAllowedToUseGeneralKey();` can be used.
+To check if the user is currently trieing 
 
 
 

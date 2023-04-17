@@ -132,7 +132,15 @@ In order to check if the player is in a list of team-ranks `boolean hasTeamRank(
 
 A general-key is used for the vehicle system. It grants access to every vehicle.
 In order to check if the user has the permission to use a general-key `boolean isAllowedToUseGeneralKey();` can be used.
-To check if the user is currently trieing 
+To check if the user is currently trying to use a general-key by holding the key in his hand `boolean isUsingGeneralKey();`is used. 
+When the user doesn't have permission to use a general-key, the key is removed from his inventory.
+
+## Team- and Supportservice
+
+A user can enter the team or support service when he has the permission. When the user doesn't have the permission required nothing happens.
+`void joinTeamService();` is used to let the user join the Team Service.
+To leave the team service again `void leaveTeamService();` is used.
+
 
 
 

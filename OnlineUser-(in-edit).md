@@ -137,9 +137,20 @@ When the user doesn't have permission to use a general-key, the key is removed f
 
 ## Team- and Supportservice
 
+### Teamservice
+The Teamservice is used to clearly communicate to players who are currently active on the server as a team-member.
 A user can enter the team or support service when he has the permission. When the user doesn't have the permission required nothing happens.
 `void joinTeamService();` is used to let the user join the Team Service.
 To leave the team service again `void leaveTeamService();` is used.
+
+### Supportservice
+The Supportservice is used to show which team-members are currently helping other players.
+To receive if a user is allowed to enter Supportservice `boolean canEnterSupportService();` is used. This doesn't set the user in Supportservice.
+For that void `joinSupportService();` is used. To exit it again `void leaveSupportService();` is used.
+To check if a user is in Supportservice `boolean isInSupportService();` can be used.
+If an user doesn't have the required permission nothing will happen.
+
+
 
 
 

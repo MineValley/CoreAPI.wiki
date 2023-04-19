@@ -150,6 +150,53 @@ For that void `joinSupportService();` is used. To exit it again `void leaveSuppo
 To check if a user is in Supportservice `boolean isInSupportService();` can be used.
 If an user doesn't have the required permission nothing will happen.
 
+## Healing and reviving
+When a users health reaches zero he is put into a mode where he is unable to move. The `void heal();` command will **not** revive him. The heal method only regenerates his health. To revive him the `void revive();` method is used.
+
+## Moderating user
+In order to moderate user many things are important. This includes idle time and block breaking/placing
+### Idle
+When a user doesn't perform any action on the server his idle time is being measured. After some time he is put into a idle-mode. The interactions with the user are then restricted for other players. To receive weither a user is in idle-mode `boolean isIdle();` is used.
+
+### Vanish
+
+Team members can enter a vanish state which **doesn't ** affect his visibility. He will be hidden however from things like the tab-list.
+A Team member can be put into the vanish state by using the `void setVanish(boolean vanish);` method. This can either be true or false.
+To check if someone is in vanish `boolean isVanish();` is used.
+
+### Prison
+
+**INFORMATION NEEDED WHETHER THIS IS A PUNISHMENT ON SERVER SIDE OR ARREST OF THE POLICE **
+ /**
+     * Imprisons this user.
+     *
+     * @param duration duration in minutes
+     */
+    void imprison(int duration);
+
+    /**
+     * Releases this user from prison (im imprisoned).
+     */
+    void releaseFromPrison();
+
+### Check for registration on network
+**INFORMATION REQUIERED WHETHER THIS IS ONLY FOR BETA-TESTING OR A NORMAL PROCEDURE**
+
+### Blockplacement 
+To prevent the destruction of the map a build protection is in place. Since users are going to use the region system to build their own houses a way to build on the region the have permission to. This can be done by using `boolean isAllowedToUse(Block block);`. This includes placing, breaking and using.
+
+### Signs
+A sign can either be changed or be cleared.
+To change a sign the `  void changeSign(Block block, final String line1, final String line2, final String line3, final String line4);` Method is used. Every line can contain a maximum of 15 characters (Minecraft Standard).
+To clear a sign void `resetSign(Block block);` is used. This will remove any content from the sign and set it into its default state.
+
+### Navigation
+To help user navigate on the server a Navigation System is used. To set the navigation ` void setNavigationTarget(Location location);` is used.
+To reset the navigation `void resetNavigationTarget();` is used.
+
+
+
+
 
 
 

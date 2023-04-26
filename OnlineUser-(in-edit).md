@@ -1,18 +1,30 @@
 # Receive player-object of user in reference
 
-`Player getPlayer();`   
-is used to recive the information of the player provided by the MineValley server.
+To receive the player object of a user in reference, you can use the following method:
+
+`Player getPlayer();`
+
+To receive the user data from Minecraft, you can use the following method:
 
 `User getUser();`
-is used to recive the user data from Minecraft.
+
+This method returns a User object that provides access to information such as the player's name, UUID, and more.
+
+
+
+To prevent a bug when a player joins, you can use the following method to close their inventory:
 
 `void closeInventory();`
-is used to prevent a bug when a player joins.
 
-## Client information
-`boolean isUsingLabyMod();` Returns a boolean value if the selected user is using LabyMod. The boolean won't be set immediateley. A delay is needed. 
+To check if a player is using LabyMod, you can use the following method:
 
-`McVersion getVersion();` Returns the current version of the client of a user. 
+`boolean isUsingLabyMod();`
+
+This method returns a boolean value indicating whether the player is using LabyMod. Note that there may be a delay before this value is set.
+
+`McVersion getVersion();`
+
+This method returns an object representing the client's version, which can be useful for determining compatibility with certain features or plugins.
 
 
 
@@ -22,8 +34,9 @@ is used to prevent a bug when a player joins.
 
 ## Sound
 
-A Sound can be played for a player by using `void playSound()` The first parameter is always the sound. This can either be a string with the correct sound name or an Sound object.
-Aditionally a location can be defined where the sound is played by using a 'Location' object. When a Location is defined a boolean value is needed to define if the sound is spatial.
+A sound can be played for a player using void playSound(String sound) or void playSound(Sound sound) methods. The first parameter is always the sound, which can either be a string with the correct sound name or a Sound object.
+
+Optionally, a location can be defined where the sound is played by using a Location object. When a location is defined, a boolean value is needed to define if the sound is spatial.
 
 Example:
 
@@ -40,79 +53,66 @@ The credits of the developers can be sent using `void sendCredits();`
 
 
 
-# Messages
-The sendMessage method is used to send messages to a user. The API has several overloaded methods that allow the user to send messages with different options, such as a prefix, a notice, or a chat menu.
+# Sending Messages
+Use `sendMessage` to send messages to a user
 
-## Actionbar message
+The method is overloaded to allow for different options.
+Options include a prefix, notice, or chat menu
 
-A message in the actionbar can be sent using `void sendActionBar(@NonNull String message)`
+`sendActionBar` sends a message to the actionbar
 
-## Message without BaseComponent[]
-The first method, `void sendMessage(@NonNull String message)`, sends a message to the user without any prefix or color, using the default `player.sendMessage()` method.
+### Creating Messages
+`sendMessage` sends a message without any prefix or color
 
-The second method, `void sendMessage(@NonNull String message, @NonNull Notice notice)`, sends a message to the user with a notice that the user can click to get more information about the message.
+`sendMessage` with _Notice_ sends a message with a clickable notice
 
-The third method, `void sendMessage(@NonNull MessageType messageType, @NonNull String message)`, sends a message to the user with a specific prefix, defined by the messageType parameter.
+`sendMessage` with _MessageType_ sends a message with a specific prefix
 
-The fourth method, `void sendMessage(@NonNull MessageType messageType, @NonNull String message, @NonNull Notice notice)`, sends a message to the user with a specific prefix and a notice that the user can click to get more information about the message.
+`sendMessage` with both _MessageType_ and _Notice_ sends a message with a prefix and a clickable notice
 
-## Message with BaseComponent[]
-For more information about creating a message using BaseComponen please click [here](https://www.spigotmc.org/wiki/the-chat-component-api/).
+`sendMessage` with _BaseComponent_ allows for hover and click events
 
-The first method, `void sendMessage(@NonNull MessageType messageType, @NonNull BaseComponent[] baseComponent)`, sends a message to the user with a specific prefix, using ComponentBuilders.
+`sendMessage` with both _BaseComponent_ and Notice sends a message with hover and click events and a clickable notice
 
-The second method, `void sendMessage(@NonNull MessageType messageType, @NonNull BaseComponent[] baseComponent, @NonNull Notice notice)`, sends a message to the user with a specific prefix, using ComponentBuilders, and with a notice that the user can click to get more information about the message.
+The notice can provide additional information for the user in reference.
 
-The third method, `void sendMessage(@NonNull BaseComponent[] baseComponent)`, sends a message to the user, using ComponentBuilders, allowing the use of hover and click-events.
+### Chat Menu
+Use _ChatMenu_ to create a message with clickable options
 
-The fourth method, `void sendMessage(@NonNull BaseComponent[] baseComponent, @NonNull Notice notice)`, sends a message to the user, using ComponentBuilders, allowing the use of hover and click-events, with a notice that the user can click to get more information about the message.
+Use `addOption` to add options to the menu
 
+An Option contains a string and a Clickable Message
 
-## Message with clickable options
+### Error Message
 
-If you want to create a message with the ability to let the player choose an option you need to use 'ChatMenu'.
-The chatmenu option is used before a notice and after the ComponentBuilder or String.
-When creating a chatmenu options can be added using `void addOption(Option option);`
-An 'Option' contains a String and a 'ClickableMessage' for more information please refer to the Option documentation.
-
-## Error message
-
-`void sendError()` sends the "Unbekannter Befehl!" message to the player.
-
-# Chat-interface
-## Input
-
-If you want the user to perform an input the `void input(@NonNull String message, @NonNull Consumer<String> callback)` method is needed. 
-The message contains the question or request sent to the user. The callback is the String that will be returned with the input of the user. 
-
-## Interface control
-
-To check if the user is in a Interface the `boolean isInChatInterface()` method is used. The return value is a boolean datatype.
-
-If you want to stop the input you have to use `void leaveInterface();`  
-
+Use `sendError` to send the "Unbekannter Befehl!" message to the player
+### Chat Interface
+Request input of an user
+Use _isInChatInterface_ to check if the user is in a chat interface
+Use `leaveInterface` to stop the input and exit the interface.
 
 # Bank
+Use `askForBankAccount` to request the user to select a bank account: `void askForBankAccount(Consumer<BankAccount> callback)`
 
-If there is a need to receive a user input for choosing a bank account `void askForBankAccount(Consumer<BankAccount> callback)` is needed to be used.
-When the player doesn't choose a bank menu the callback isn't called. 
-Should the user only have one bank account he is permissioned to take money from the callback is called with the account.
+The `Consumer` callback is called when the user selects a bank account. The selected BankAccount is passed to the callback as an argument.
 
+If the user doesn't select a bank account, the callback is not called.
+
+If the user has only one bank account they can access, the callback is immediately called with that account.
 
 # Fraction-service
 ## Fraction a player is in
-In order to receive the fraction a user is in `FractionService getFractionService();` is used.
-If the player is not in a fraction NONE will be returned. The player needs to be in Fraction-service or NONE will be returned.
+To retrieve the fraction a player is currently in, you can use the method `FractionService getFractionService()`. If the player is not currently in a fraction, the method will return NONE. Note that the player needs to be in FractionService in order for this method to work.
 
 ## Joining the fraction-service
-In order to go into fraction-service 'void enterFractionService(FractionService service);' is used. The service parameter is the fraction a player is supposed to join. 
-List of possible fractions:
+
+To join the fraction-service, you can use the method `void enterFractionService(FractionService service)`. The service parameter specifies which fraction the player is supposed to join. Here is a list of possible fractions that can be used:
 **_ENTER LIST HERE_**
 
 
 ## leaving the fraction-service
 
-When a player should leave the fraction-service the void `leaveFractionService();` method is used.
+When a player should leave the fraction-service, the method `void leaveFractionService()` can be used.
 
 # Team-ranks
 
@@ -121,9 +121,9 @@ When a player should leave the fraction-service the void `leaveFractionService()
 To verify if a player is a team member who is in team-service `boolean isTeamler();` is used. `boolean isTeamPlus();` is to receive if the player has the team-member-plus rank.  The boolean is true if the player is in team-service / teamPlus-service.
 ## Check for the rank
 
-The team-rank of a team member (team-service ignored) can be received by using `TeamRank getTeamRank();`.
+To change the team-rank of a team member the void setTeamRank(TeamRank rank); method is used. The parameter 'rank' is the new rank the player is supposed to receive. Only players with the permission to do so are able to change the rank.
 
-When a team-member got a custom Rank `String getCustomTeamRankName();` can be used to receive the name of the custom rank. If the player doesn't have a special rank the normal rank is returned.
+When the team-member has a custom rank void setCustomTeamRank(String rankName); is used. The parameter 'rankName' is the new custom rank the player is supposed to receive. Only players with the permission to do so are able to change the rank.
 
 In order to check if the player is in a list of team-ranks `boolean hasTeamRank(@NonNull TeamRank... ranks);` is used.
 
@@ -194,12 +194,39 @@ To clear a sign void `resetSign(Block block);` is used. This will remove any con
 To help user navigate on the server a Navigation System is used. To set the navigation ` void setNavigationTarget(Location location);` is used.
 To reset the navigation `void resetNavigationTarget();` is used.
 
+### Update Last join
+Use `updateLatestJoin()` to update the last join time of a user.
+
+This method updates the player's lastJoin attribute to the current time.
+
+# Vehicle
+### Retrieving the current vehicle
+
+To retrieve the current vehicle of a player, you can use the `getVehicle()` method which returns a _LoadedVehicle_ object.
+
+### Checking registration
+
+To check if a vehicle is registered, you can use the void checkRegistration(); method. 
+
+# Sudo
+The `performCommand(String command)` method is used when a player needs to perform a command as if it was executed by another player or the console.
+
+# Inventory
+
+### Add an item
+
+To add an item to a player's inventory, you can use the `boolean addItem(ItemStack item)` method. This method will attempt to add the given _ItemStack_ to the player's inventory, and will return true if it was successful, and false otherwise.
 
 
+## Inventory Slots
 
+### Amount of Free Inventory
 
+To get the amount of free inventory slots that a player has, you can use the `int getAmountOfFreeInventorySlots()` method. This method will return the number of empty slots in the player's inventory.
 
+### If the player has free Inventory Slots
 
+To check if a player has any free inventory slots, you can use the boolean hasFreeInventorySlot() method. This method will return true if the player has at least one empty inventory slot, and false otherwise.
 
 
 

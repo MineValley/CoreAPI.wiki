@@ -1,4 +1,6 @@
-Welcome to the MineValley wiki.
+# Welcome to the MineValley Project Wiki!
 
-This wiki is currently in construction.
-The Home wike entry will be set later.
+This wiki is maintained by the developers working on the MineCraft project, and we welcome contributions from the community.
+
+We are currently still working on the wiki. It is **not** complete.
+
